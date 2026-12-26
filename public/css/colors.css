@@ -1,0 +1,208 @@
+/* ================= 彩色按键皮肤（触摸屏） =================
+   在 app.css 之后加载，只覆写颜色，不改布局与尺寸。
+   色板：橙 #ff9f1c / 青 #22d3ee / 蓝 #3b82f6 / 紫 #a855f7
+        绿 #22c55e / 红 #ef4444 / 粉 #ec4899 / 黄 #facc15
+   ========================================================== */
+
+/* ---------- 1. 收银台右侧操作区：四个主按键四色 ---------- */
+.panel-actions .btn {
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .22);
+  border: none;
+}
+.panel-actions .btn i { filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+
+#btn-add.btn { background: linear-gradient(150deg, #ffb43c, #f97316); }
+#btn-transfer.btn { background: linear-gradient(150deg, #38bdf8, #2563eb); }
+#btn-print.btn { background: linear-gradient(150deg, #c084fc, #7c3aed); }
+#btn-checkout.btn { background: linear-gradient(150deg, #4ade80, #16a34a); }
+
+#btn-add.btn:hover { background: linear-gradient(150deg, #ffc35c, #fb8c2a); }
+#btn-transfer.btn:hover { background: linear-gradient(150deg, #57c8fb, #3b74f0); }
+#btn-print.btn:hover { background: linear-gradient(150deg, #cb95ff, #8b45f5); }
+#btn-checkout.btn:hover { background: linear-gradient(150deg, #63e896, #1eb355); }
+
+/* 次操作：优惠 / 撤单 */
+#btn-discount.btn { background: rgba(250, 204, 21, .16); border: 1px solid rgba(250, 204, 21, .45); color: #ffd75e; }
+#btn-voidorder.btn { background: rgba(239, 68, 68, .16); border: 1px solid rgba(239, 68, 68, .45); color: #ff9a9a; }
+
+/* ---------- 2. 区域切换：色块循环 ---------- */
+.area-tabs .chip {
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .82);
+  font-weight: 600;
+}
+.area-tabs .chip:nth-child(8n+1) { background: rgba(59, 130, 246, .18); border-color: rgba(59, 130, 246, .4); color: #93c5fd; }
+.area-tabs .chip:nth-child(8n+2) { background: rgba(34, 197, 94, .18); border-color: rgba(34, 197, 94, .4); color: #86efac; }
+.area-tabs .chip:nth-child(8n+3) { background: rgba(168, 85, 247, .18); border-color: rgba(168, 85, 247, .4); color: #d8b4fe; }
+.area-tabs .chip:nth-child(8n+4) { background: rgba(236, 72, 153, .18); border-color: rgba(236, 72, 153, .4); color: #f9a8d4; }
+.area-tabs .chip:nth-child(8n+5) { background: rgba(34, 211, 238, .18); border-color: rgba(34, 211, 238, .4); color: #a5f3fc; }
+.area-tabs .chip:nth-child(8n+6) { background: rgba(250, 204, 21, .18); border-color: rgba(250, 204, 21, .4); color: #fde68a; }
+.area-tabs .chip:nth-child(8n+7) { background: rgba(249, 115, 22, .18); border-color: rgba(249, 115, 22, .4); color: #fdba74; }
+.area-tabs .chip:nth-child(8n+8) { background: rgba(129, 140, 248, .18); border-color: rgba(129, 140, 248, .4); color: #c7d2fe; }
+.area-tabs .chip.active {
+  background: linear-gradient(150deg, #ffc247, #f59e0b);
+  color: #2a1a00;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, .35);
+}
+
+/* ---------- 3. 桌台卡片：状态即颜色 ---------- */
+.table-card { border: 1px solid rgba(255, 255, 255, .09); }
+.table-card.free {
+  background: linear-gradient(155deg, rgba(34, 197, 94, .16), rgba(16, 185, 129, .06)), #1a2026;
+  border-color: rgba(34, 197, 94, .38);
+}
+.table-card.occupied {
+  background: linear-gradient(155deg, rgba(249, 115, 22, .22), rgba(245, 158, 11, .07)), #201c17;
+  border-color: rgba(249, 115, 22, .45);
+}
+.table-card.reserved {
+  background: linear-gradient(155deg, rgba(59, 130, 246, .2), rgba(37, 99, 235, .06)), #171c24;
+  border-color: rgba(59, 130, 246, .42);
+}
+.table-card.cleaning {
+  background: linear-gradient(155deg, rgba(168, 85, 247, .2), rgba(124, 58, 237, .06)), #1c1824;
+  border-color: rgba(168, 85, 247, .42);
+}
+.table-card::after { width: 5px; }
+.table-card.free::after { background: #22c55e; }
+.table-card.occupied::after { background: linear-gradient(180deg, #fbbf24, #f97316); }
+.table-card.reserved::after { background: #3b82f6; }
+.table-card.cleaning::after { background: #a855f7; }
+
+.table-card.free .tamount { color: #4ade80; }
+.table-card.occupied .tamount { color: #ffb020; }
+.table-card.selected { box-shadow: 0 0 0 3px rgba(255, 176, 32, .38), 0 10px 24px rgba(0, 0, 0, .35); }
+
+/* 桌台状态小标签 */
+.table-card .tstate { font-weight: 700; }
+
+/* ---------- 4. 结账弹层：支付方式四色 ---------- */
+.pay-methods button {
+  border: 1px solid rgba(255, 255, 255, .1);
+  font-weight: 600;
+  transition: .16s;
+}
+.pay-methods button[data-m="微信"] { background: rgba(34, 197, 94, .14); border-color: rgba(34, 197, 94, .35); color: #86efac; }
+.pay-methods button[data-m="支付宝"] { background: rgba(59, 130, 246, .14); border-color: rgba(59, 130, 246, .35); color: #93c5fd; }
+.pay-methods button[data-m="现金"] { background: rgba(250, 204, 21, .14); border-color: rgba(250, 204, 21, .35); color: #fde68a; }
+.pay-methods button[data-m="银行卡"] { background: rgba(168, 85, 247, .14); border-color: rgba(168, 85, 247, .35); color: #d8b4fe; }
+
+.pay-methods button[data-m="微信"].active { background: linear-gradient(150deg, #4ade80, #16a34a); color: #04250f; box-shadow: 0 6px 16px rgba(22, 163, 74, .4); }
+.pay-methods button[data-m="支付宝"].active { background: linear-gradient(150deg, #60a5fa, #2563eb); color: #04122e; box-shadow: 0 6px 16px rgba(37, 99, 235, .4); }
+.pay-methods button[data-m="现金"].active { background: linear-gradient(150deg, #fde047, #f59e0b); color: #2a1a00; box-shadow: 0 6px 16px rgba(245, 158, 11, .4); }
+.pay-methods button[data-m="银行卡"].active { background: linear-gradient(150deg, #c084fc, #7c3aed); color: #1a0730; box-shadow: 0 6px 16px rgba(124, 58, 237, .4); }
+
+.pay-methods button.active { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 6px 16px rgba(0, 0, 0, .3); }
+
+/* 快捷折扣行 */
+.modal .row > .btn[data-p="100"] { background: rgba(148, 163, 184, .18); color: #cbd5e1; }
+.modal .row > .btn[data-p="95"] { background: rgba(34, 211, 238, .16); color: #a5f3fc; }
+.modal .row > .btn[data-p="90"] { background: rgba(59, 130, 246, .16); color: #93c5fd; }
+.modal .row > .btn[data-p="85"] { background: rgba(168, 85, 247, .16); color: #d8b4fe; }
+.modal .row > .btn[data-p="98"] { background: rgba(249, 115, 22, .16); color: #fdba74; }
+
+/* ---------- 5. 数字键盘：彩色键帽 ---------- */
+.keypad button {
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+.keypad button:nth-child(3n+1) { background: linear-gradient(160deg, rgba(96, 165, 250, .3), rgba(37, 99, 235, .22)); color: #bfdbfe; }
+.keypad button:nth-child(3n+2) { background: linear-gradient(160deg, rgba(74, 222, 128, .3), rgba(22, 163, 74, .22)); color: #bbf7d0; }
+.keypad button:nth-child(3n+3) { background: linear-gradient(160deg, rgba(253, 224, 71, .3), rgba(245, 158, 11, .22)); color: #fef08a; }
+.keypad button[data-k="⌫"] { background: linear-gradient(160deg, #f87171, #dc2626); color: #fff; }
+.keypad button[data-k="exact"] { background: linear-gradient(150deg, #4ade80, #16a34a); color: #04250f; font-weight: 800; }
+.keypad button:active { filter: brightness(1.18); transform: scale(.97); }
+
+/* ---------- 6. 点菜弹层：分类与菜品彩色 ---------- */
+.mp-cats button {
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+.mp-cats button.active {
+  background: linear-gradient(150deg, #ffc247, #f59e0b);
+  color: #2a1a00;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, .3);
+}
+.mp-cats button:nth-child(5n+1):not(.active) { color: #93c5fd; background: rgba(59, 130, 246, .1); }
+.mp-cats button:nth-child(5n+2):not(.active) { color: #86efac; background: rgba(34, 197, 94, .1); }
+.mp-cats button:nth-child(5n+3):not(.active) { color: #d8b4fe; background: rgba(168, 85, 247, .1); }
+.mp-cats button:nth-child(5n+4):not(.active) { color: #f9a8d4; background: rgba(236, 72, 153, .1); }
+.mp-cats button:nth-child(5n+5):not(.active) { color: #a5f3fc; background: rgba(34, 211, 238, .1); }
+
+.dish-card { border-left: 4px solid transparent; }
+.dish-card:nth-child(6n+1) { border-left-color: #f97316; background: linear-gradient(105deg, rgba(249, 115, 22, .12), rgba(32, 37, 44, .9)); }
+.dish-card:nth-child(6n+2) { border-left-color: #22c55e; background: linear-gradient(105deg, rgba(34, 197, 94, .12), rgba(32, 37, 44, .9)); }
+.dish-card:nth-child(6n+3) { border-left-color: #3b82f6; background: linear-gradient(105deg, rgba(59, 130, 246, .12), rgba(32, 37, 44, .9)); }
+.dish-card:nth-child(6n+4) { border-left-color: #a855f7; background: linear-gradient(105deg, rgba(168, 85, 247, .12), rgba(32, 37, 44, .9)); }
+.dish-card:nth-child(6n+5) { border-left-color: #ec4899; background: linear-gradient(105deg, rgba(236, 72, 153, .12), rgba(32, 37, 44, .9)); }
+.dish-card:nth-child(6n+6) { border-left-color: #facc15; background: linear-gradient(105deg, rgba(250, 204, 21, .12), rgba(32, 37, 44, .9)); }
+.dish-card .dp { color: #ffcf5c; }
+
+/* 规格选择 */
+.spec-chips button {
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .8);
+  font-weight: 600;
+}
+.spec-chips button.active {
+  background: linear-gradient(150deg, #60a5fa, #2563eb);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, .35);
+}
+
+/* ---------- 7. 数量增减与购物车 ---------- */
+.qty button { color: #93c5fd; font-weight: 700; }
+.qty button:first-child { color: #fca5a5; }
+.qty span { color: #fff; }
+
+.mp-cart-foot .btn.primary {
+  background: linear-gradient(150deg, #4ade80, #16a34a);
+  color: #04250f;
+  font-weight: 800;
+}
+
+/* ---------- 8. 通用按钮补充色 ---------- */
+.btn.primary { background: linear-gradient(150deg, #ffc247, #f59e0b); box-shadow: 0 4px 12px rgba(245, 158, 11, .28); }
+.btn.success { background: linear-gradient(150deg, #4ade80, #16a34a); color: #04250f; font-weight: 700; }
+.btn.danger { background: linear-gradient(150deg, #f87171, #dc2626); color: #fff; font-weight: 700; }
+#btn-takeaway.btn { background: rgba(34, 211, 238, .14); border: 1px solid rgba(34, 211, 238, .38); color: #a5f3fc; font-weight: 700; }
+#btn-book.btn { background: rgba(168, 85, 247, .14); border: 1px solid rgba(168, 85, 247, .38); color: #d8b4fe; font-weight: 700; }
+#btn-open.btn { box-shadow: 0 8px 20px rgba(245, 158, 11, .35); }
+
+/* 弹层底部的确认键 */
+.modal-foot .btn.primary { box-shadow: 0 4px 14px rgba(245, 158, 11, .32); }
+
+/* ---------- 9. 待处理订单卡片 ---------- */
+.home-order { border-left: 4px solid rgba(255, 176, 32, .75); }
+.home-order:nth-child(3n+2) { border-left-color: rgba(34, 211, 238, .75); }
+.home-order:nth-child(3n+3) { border-left-color: rgba(168, 85, 247, .75); }
+.home-order .a { color: #ffcf5c; }
+
+/* ---------- 10. 手机端彩色按钮 ---------- */
+.m-add { background: linear-gradient(150deg, #38bdf8, #2563eb); box-shadow: 0 4px 10px rgba(37, 99, 235, .35); }
+.m-cartbar .go { background: linear-gradient(150deg, #4ade80, #16a34a); color: #04250f; box-shadow: 0 4px 12px rgba(22, 163, 74, .35); }
+.m-cats button.active { background: linear-gradient(150deg, #ffc247, #f59e0b); color: #2a1a00; border-color: transparent; }
+.m-sheet .sf .btn { background: linear-gradient(150deg, #4ade80, #16a34a); color: #04250f; font-weight: 800; }
+.m-dish .pic { background: linear-gradient(145deg, #fff3dd, #ffe3ad); }
+.m-dish:nth-child(4n+2) .pic { background: linear-gradient(145deg, #e6f7ec, #bfe9cf); }
+.m-dish:nth-child(4n+3) .pic { background: linear-gradient(145deg, #e7f0ff, #c9dcff); }
+.m-dish:nth-child(4n+4) .pic { background: linear-gradient(145deg, #f6e9ff, #e3ccff); }
+
+/* ---------- 11. 登录页按钮 ---------- */
+.login-form .btn.primary { height: 46px; font-size: 16px; background: linear-gradient(150deg, #ffc247, #f59e0b); box-shadow: 0 8px 22px rgba(245, 158, 11, .32); }
+
+/* ---------- 12. 后台：彩色统计卡与操作键 ---------- */
+.kpi:nth-child(4n+1) { border-top: 3px solid #f59e0b; }
+.kpi:nth-child(4n+2) { border-top: 3px solid #22c55e; }
+.kpi:nth-child(4n+3) { border-top: 3px solid #3b82f6; }
+.kpi:nth-child(4n+4) { border-top: 3px solid #a855f7; }
+.kpi:nth-child(4n+1) .val { color: #b45309; }
+.kpi:nth-child(4n+2) .val { color: #15803d; }
+.kpi:nth-child(4n+3) .val { color: #1d4ed8; }
+.kpi:nth-child(4n+4) .val { color: #6d28d9; }
