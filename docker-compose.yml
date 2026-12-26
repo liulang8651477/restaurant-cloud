@@ -1,0 +1,14 @@
+services:
+  restaurant-cloud:
+    build: .
+    container_name: restaurant-cloud
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=change-me-in-production
+      - DATA_DIR=/app/data
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data
